@@ -1,0 +1,26 @@
+name: Generar audios GIZA U5
+on:
+  push:
+    paths:
+      - '.github/workflows/audio-u5.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          pip install edge-tts
+          python scripts/generate-audio-u5.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add giza-u5-t*.mp3 giza-u5.html feed.xml index.html
+          if ! git diff --cached --quiet; then git commit -m "Publicar seis audios U5 y RSS"; git push; fi
