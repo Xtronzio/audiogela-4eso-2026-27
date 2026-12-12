@@ -7,12 +7,12 @@ html=page.read_text(encoding='utf-8')
 topics=json.loads(html.split('const T=',1)[1].split(',Q=',1)[0])
 base='https://xtronzio.github.io/audiogela-4eso-2026-27/'
 async def generate(t,lang,voices):
-    name=f'giza-u5-t{t["n"]:02d}-{lang}'+('-v2' if lang=='eu' else '')+'.mp3'
+    name=f'giza-u5-t{t["n"]:02d}-{lang}'+('-v3' if lang=='eu' else '')+'.mp3'
     dest=ROOT/name
     text=t[lang]+'. '+ ' '.join(t[lang+'Text'])
-    # Match the most recent previously published Basque episodes (U1 T05/T06).
+    # Use a Basque-native locale, never Spanish phonetics.
     # Never select an alternative voice automatically.
-    voice='es-ES-XimenaNeural' if lang=='eu' else 'es-ES-ElviraNeural'
+    voice='eu-ES-AnderNeural' if lang=='eu' else 'es-ES-ElviraNeural'
     if not any(v['ShortName']==voice for v in voices):
         raise RuntimeError('Required voice unavailable: '+voice)
     print(f'{name}: {voice}',flush=True)
@@ -61,8 +61,8 @@ async def main():
         updated=updated.replace(old2,new2,1)
     updated=updated.replace("function stop(){if(","function stop(){document.querySelectorAll('audio').forEach(a=>a.pause());if(",1) if "function stop(){if(" in updated else updated
     updated=updated.replace('Entzuteko: gailuko ahots sintetikoa erabiltzen da; euskarazko ahotsa instalatuta egon behar da. Ez da MP3 podcasta.','MP3 podcastak: entzun hemen edo Apple Podcasts bidez.').replace('Escucha mediante voz sintética del dispositivo; para euskera se necesita una voz compatible. No es un podcast MP3.','Podcasts MP3: escucha aquí o desde Apple Podcasts.')
-    updated=updated.replace("+'-'+lang+'.mp3", "+'-'+lang+(lang==='eu'?'-v2':'')+'.mp3")
-    if "lang==='eu'?'-v2'" not in updated:
+    updated=updated.replace("lang==='eu'?'-v2'","lang==='eu'?'-v3'")
+    if "lang==='eu'?'-v3'" not in updated:
         raise RuntimeError('Could not update Basque audio URLs')
     page.write_text(updated,encoding='utf-8')
     idx=ROOT/'index.html'
