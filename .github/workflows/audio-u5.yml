@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - '.github/workflows/audio-u5.yml'
+      - 'scripts/generate-audio-u5.py'
   workflow_dispatch:
 permissions:
   contents: write
@@ -23,4 +24,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add giza-u5-t*.mp3 giza-u5.html feed.xml index.html
-          if ! git diff --cached --quiet; then git commit -m "Publicar seis audios U5 y RSS"; git push; fi
+          if ! git diff --cached --quiet; then git commit -m "Corregir voz euskera U5 y actualizar RSS"; git push; fi
